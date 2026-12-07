@@ -1,0 +1,115 @@
+/* Photograph page: square tile grid and full-screen viewer (the title is the shared page-title component, css/components.css).
+   Dark only, like the rest of the site. Sharp corners everywhere (radius 0). */
+:root {
+  --ph-tile: #141414;          /* empty tile while its photo loads */
+  --ph-text: #eee;             /* site title colour */
+  --ph-muted: #a9a9a9;         /* site description colour */
+  --ph-line: rgb(255 255 255 / .18);
+  --ph-gap: 6px;
+  --ph-pop: 1.1;               /* hover / focus scale */
+  --ph-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* the site's 1200px container has no side padding; keep a gutter until it has a margin */
+@media (max-width: 1231px) { .ph { padding-inline: 16px; } }
+
+/* ---- grid ---- */
+.ph-grid {
+  list-style: none;
+  margin: 0 0 96px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ph-gap);
+}
+@media (min-width: 600px) { .ph-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { :root { --ph-gap: 10px; } .ph-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.ph-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--ph-tile);
+  outline: none;
+}
+.ph-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+
+/* pop: lift the tile above its neighbours; z-index waits for the shrink to finish */
+.ph-tile:focus-visible,
+.ph-tile:active { transform: scale(var(--ph-pop)); z-index: 2; box-shadow: 0 0 0 2px var(--ph-text), 0 24px 60px rgb(0 0 0 / .8); }
+@media (hover: hover) {
+  .ph-tile:hover { transform: scale(var(--ph-pop)); z-index: 2; box-shadow: 0 0 0 1px var(--ph-line), 0 24px 60px rgb(0 0 0 / .8); }
+  .ph-grid:has(.ph-tile:hover) .ph-tile:not(:hover) img { opacity: .55; }  /* quiet the rest */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ph-tile { transition: transform .45s var(--ph-ease), box-shadow .45s var(--ph-ease), z-index 0s .45s; }
+  .ph-tile:hover, .ph-tile:focus-visible, .ph-tile:active { transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-tile:hover, .ph-tile:focus-visible, .ph-tile:active { transform: none; }
+}
+
+/* ---- viewer ---- */
+html:has(.ph-view[open]) { overflow: hidden; }
+.ph-view {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #060606;
+  color: var(--ph-text);
+  overscroll-behavior: contain;
+}
+.ph-view[open] { display: grid; place-items: center; }
+/* .ph-view prefix beats the theme's ".page img { max-width: 100% }" */
+.ph-view .ph-view-img {
+  grid-area: 1 / 1;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 128px);
+  object-fit: contain;
+  opacity: 0;
+}
+.ph-view.is-ready .ph-view-img { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .ph-view .ph-view-img { transform: scale(.97); transition: opacity .35s ease, transform .5s var(--ph-ease); }
+  .ph-view.is-ready .ph-view-img { transform: none; }
+}
+/* loading and error text sit where the photo will be */
+.ph-view:not(.is-ready)::after,
+.ph-error {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--ph-muted);
+  font: 400 14px/1.4 helvetica, "Helvetica Neue", Arial, sans-serif;
+}
+.ph-view:not(.is-ready)::after { content: "Loading"; }
+
+.ph-btn {
+  position: fixed;
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  padding: 0;
+  border: 1px solid var(--ph-line);
+  background: rgb(0 0 0 / .45);
+  color: var(--ph-text);
+  font: 300 26px/1 helvetica, "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.ph-btn:hover, .ph-btn:focus-visible { background: rgb(255 255 255 / .12); border-color: var(--ph-text); outline: none; }
+.ph-btn:active { transform: scale(.96); }
+.ph-close { top: 16px; right: 16px; font-size: 32px; }
+.ph-prev, .ph-next { bottom: 24px; }
+.ph-prev { left: calc(50% - 56px); }
+.ph-next { left: calc(50% + 8px); }
+@media (min-width: 768px) {
+  .ph-view .ph-view-img { max-width: calc(100vw - 176px); max-height: calc(100dvh - 64px); }
+  .ph-prev, .ph-next { bottom: auto; top: calc(50% - 24px); }
+  .ph-prev { left: 24px; }
+  .ph-next { left: auto; right: 24px; }
+}

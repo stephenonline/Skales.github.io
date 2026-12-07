@@ -1,0 +1,64 @@
+/* Shared components, used on every page. Loaded after the page's theme CSS.
+   Change the page title's look here and every page follows. */
+:root {
+  --title-text: #eee;          /* site title colour */
+  --title-muted: #a9a9a9;      /* site description colour */
+  --title-font: helvetica, "Helvetica Neue", Arial, sans-serif;
+  --title-max: 128px;          /* biggest the H1 gets (wide screens) */
+}
+
+/* ---- page title: big H1, sub-heading under it, optional intro line ---- */
+.page-title { margin: 0; padding: 40px 0 32px; }
+.page-title-main {
+  margin: 0;
+  color: var(--title-text);
+  font: 700 clamp(36px, min(16vw, max(52px, 10vw)), var(--title-max))/1 var(--title-font);
+  letter-spacing: -.045em;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;     /* very long words (B:/compilation/) wrap instead of running off screen */
+}
+.page-title-sub {
+  margin: 10px 0 0;
+  color: var(--title-muted);
+  font: 400 clamp(16px, 1.6vw, 20px)/1.3 var(--title-font);
+}
+.page-title-intro {
+  margin: 16px 0 0;
+  max-width: 60ch;
+  color: var(--title-text);
+  font: 400 16px/1.5 var(--title-font);
+}
+/* the site's 1200px container has no side padding; keep a 16px gutter on smaller screens */
+@media (max-width: 1231px) { .page-title { padding-inline: 16px; } }
+
+/* ---- label that follows the mouse over a project cover (cursor-label.js) ---- */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  max-width: min(360px, 60vw);
+  padding: 8px 12px;
+  background: #000;
+  color: var(--title-text);
+  border: 1px solid rgb(255 255 255 / .25);
+  font: 500 14px/1.3 var(--title-font);
+  letter-spacing: -.01em;
+  pointer-events: none;         /* never blocks the click on the cover */
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-label.is-on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-label { transition: opacity .15s ease; }
+}
+.page-title-date { margin: 8px 0 0; color: var(--title-muted); font: 400 14px/1.4 var(--title-font); }
+
+/* home page: the title sits straight in <main> (no 1200px container), so line it up with the header's 7% side padding */
+main > .page-title { padding-inline: 7%; }
+
+/* with a mouse, the label that follows the cursor replaces the small caption under each cover; touch screens keep the caption */
+@media (hover: hover) and (pointer: fine) {
+  .project-cover[data-label] .details-wrap { display: none; }
+}

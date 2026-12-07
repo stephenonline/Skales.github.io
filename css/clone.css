@@ -1,0 +1,22 @@
+/* Fixes and additions on top of Portfolio's own CSS. Loaded last. */
+
+/* Portfolio fades the page in with JS; show it straight away */
+body.transition-enabled{opacity:1 !important}
+/* photo grids wait for Portfolio's JS before showing; the inline sizes already work */
+.grid--main{visibility:visible !important}
+
+/* lightbox */
+.clone-lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center}
+.clone-lb.open{display:flex}
+.clone-lb img{max-width:92vw;max-height:90vh;object-fit:contain;animation:cloneIn .25s ease}
+@keyframes cloneIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.clone-lb button{position:absolute;background:none;border:0;color:#fff;font:300 40px/1 helvetica,sans-serif;cursor:pointer;padding:16px;opacity:.7}
+.clone-lb button:hover{opacity:1}
+.clone-lb .x{top:8px;right:12px}
+.clone-lb .prev{left:8px;top:50%;transform:translateY(-50%)}
+.clone-lb .next{right:8px;top:50%;transform:translateY(-50%)}
+.clone-lb.single .prev,.clone-lb.single .next{display:none}
+
+/* back-to-top button: shown by site.js after scrolling */
+.back-to-top-fixed{opacity:0;pointer-events:none;transition:opacity .2s}
+.back-to-top-fixed.clone-show{opacity:1;pointer-events:auto}
