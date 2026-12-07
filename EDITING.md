@@ -53,6 +53,17 @@ og_image: https://cdn.myportfolio.com/...
 - `{{name}}` inside a component prints that page's setting. If the setting is empty, that whole line is left out.
 - New page: copy a page file in `src/pages/`, rename it, change its settings and content, run the build.
 
+## Editing on GitHub (no computer setup needed)
+
+The site lives at github.com/stemain2021-afk/Skales.github.io. GitHub runs `build.py` for you after every change
+(`.github/workflows/pages.yml`), so you only edit the files in `src/`:
+
+1. On the repo page, open the file (e.g. `src/pages/contact-1.html`), click the pencil, make the change,
+   then **Commit changes**. For bigger edits, press `.` on the repo page to open the full editor in your browser.
+2. New images: open the `images/` or `photos/` folder → **Add file → Upload files**.
+3. The **Actions** tab shows the build. Green tick = the live site updates about a minute later.
+   Red cross = `build.py` found a problem (click the run to read it); the live site stays as it was.
+
 ## Previewing
 
 Open the built `index.html` in a browser, or serve the folder: `python3 -m http.server 8780`, then open
