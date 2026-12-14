@@ -5,25 +5,26 @@
   --ph-text: #eee;             /* site title colour */
   --ph-muted: #a9a9a9;         /* site description colour */
   --ph-line: rgb(255 255 255 / .18);
-  --ph-gap: 6px;
+  --ph-gap: 0px;               /* space between tiles (0: edge to edge, like the home page covers) */
   --ph-pop: 1.1;               /* hover / focus scale */
   --ph-ease: cubic-bezier(.16, 1, .3, 1);
 }
 
-/* the site's 1200px container has no side padding; keep a gutter until it has a margin */
-@media (max-width: 1231px) { .ph { padding-inline: 16px; } }
+/* the grid fills the page edge to edge, like the home page covers (it sits straight in <main>, not the 1200px container).
+   clip: a popped tile at the screen edge can't make the page scroll sideways */
+.ph { overflow-x: clip; }
 
 /* ---- grid ---- */
 .ph-grid {
   list-style: none;
-  margin: 0 0 96px;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ph-gap);
 }
 @media (min-width: 600px) { .ph-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 900px) { :root { --ph-gap: 10px; } .ph-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .ph-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .ph-tile {
   position: relative;

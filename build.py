@@ -19,10 +19,10 @@ import html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
-EAGER = 8                     # Photograph page: first N tiles load straight away, the rest lazily
+EAGER = 0                     # Photograph page: first N tiles load straight away (0: all lazy, as the tiles are shuffled on load)
 MAX_BYTES = 24_000_000        # no image the site uses may be this big or bigger
-TILE_WIDTHS = [("(min-width: 1240px) ", 290, "px"), ("(min-width: 900px) ", 25, "vw"),
-               ("(min-width: 600px) ", 33, "vw"), ("", 50, "vw")]   # tile width at each breakpoint
+TILE_WIDTHS = [("(min-width: 1650px) ", 413, "px"), ("(min-width: 900px) ", 25, "vw"),
+               ("(min-width: 600px) ", 34, "vw"), ("", 50, "vw")]   # tile width at each breakpoint (css/photograph.css)
 
 TOKEN = re.compile(r"\{\{\s*(>\s*)?([\w-]+)\s*\}\}")
 
@@ -83,10 +83,12 @@ def photo_grid():
 
 
 def cover_labels(page_html, titles):
-    """Give every project cover a data-label ("Title - Sub") for the label that follows the mouse."""
+    """Give every project cover a data-label ("Title - Sub") for the label that follows the mouse,
+    and a data-title ("Title") for the home page heading (cover-title.js)."""
     def add(m):
-        label = titles.get(m.group(2))
-        return m.group(1) + (' data-label="%s"' % html.escape(label) if label else "")
+        label, title = titles.get(m.group(2), ("", ""))
+        return (m.group(1) + (' data-label="%s"' % html.escape(label) if label else "")
+                + (' data-title="%s"' % html.escape(title) if title else ""))
     return re.sub(r'(<a class="project-cover[^"]*" href="([^"]+)")', add, page_html)
 
 
@@ -114,7 +116,7 @@ def main():
     for f in sorted(os.listdir(os.path.join(SRC, "pages"))):
         if f.endswith(".html"):
             pages[f] = read_page(os.path.join(SRC, "pages", f))
-    titles = {f: " - ".join(x for x in (s.get("title"), s.get("sub")) if x) for f, (s, _) in pages.items()}
+    titles = {f: (" - ".join(x for x in (s.get("title"), s.get("sub")) if x), s.get("title", "")) for f, (s, _) in pages.items()}
     errors = 0
     for f, (settings, body) in pages.items():
         page = "\n".join([

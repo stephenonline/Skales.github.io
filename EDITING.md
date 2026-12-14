@@ -21,6 +21,9 @@ The build also checks that every image a page uses exists, and stops with a list
 | Title colours on one page (e.g. on a coloured background) | same file → `title_color:` / `sub_color:` (e.g. `#000000`) |
 | How every page title looks (size, font, colours, spacing) | `css/components.css` → "page title" section; colours are the 3 lines at the top |
 | The label that follows the mouse over project covers | text: it's the linked page's `title - sub`, automatically. Look: `css/components.css` → `.cursor-label`. Behaviour: `cursor-label.js` |
+| Home page: the heading that turns into the hovered project's title | text: each page's `title:`, automatically. Behaviour: `cover-title.js`; one-line rule: `css/components.css` → `.page-title-swap` |
+| Photograph page: random order on every visit | `src/pages/photography-2.html` → the `<script>` under `{{photo-grid}}` (delete it for the fixed order in `src/photos.json`) |
+| Photograph page: space between tiles | `css/photograph.css` → `--ph-gap` (0 = edge to edge) |
 | Site header (logo, menu) on every page | `src/components/site-header.html` |
 | Footer and the scripts every page loads | `src/components/site-footer.html` |
 | Things every page's `<head>` has | `src/components/head.html` |

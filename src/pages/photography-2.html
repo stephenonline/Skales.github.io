@@ -10,12 +10,15 @@ js: photograph.js
 canonical: https://stephensalesdesign.myportfolio.com/photography-2
 og_image: https://cdn.myportfolio.com/58611def-15f1-460d-bf85-4e2623973925/4bc5c298-07fc-4599-b3b1-4bbc636f0e92_rwc_116x0x694x521x694.gif?h=c3917c3a2141b7f22a6f1f5051cd8988
 ---
-  <div class="page-container" data-context="page.page.container" data-hover-hint="pageContainer">
-    <section class="page ph" aria-labelledby="ph-title">
-      {{> page-title}}
+{{> page-title}}
+    <section class="ph" aria-label="Photographs">
       {{photo-grid}}
+      <script>/* new random order on every visit; photograph.js then follows this order for prev/next */
+        (function (g) { for (var i = g.children.length; i > 1; i--) g.appendChild(g.children[Math.random() * i | 0]); })(document.currentScript.previousElementSibling);
+      </script>
       {{> photo-viewer}}
     </section>
+  <div class="page-container" data-context="page.page.container" data-hover-hint="pageContainer">
           <section class="other-projects" data-context="page.page.other_pages" data-hover-hint="otherPages">
             <div class="title-wrapper">
               <div class="title-container">

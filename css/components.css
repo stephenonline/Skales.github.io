@@ -58,6 +58,11 @@
 /* home page: the title sits straight in <main> (no 1200px container), so line it up with the header's 7% side padding */
 main > .page-title { padding-inline: 7%; }
 
+/* home page: the heading shows the title of the cover under the mouse (cover-title.js). One line only, so the
+   covers below never move; the script shrinks a long title's .page-title-swap to fit the width. */
+.page-title-main.is-swappable { white-space: nowrap; }
+.page-title-swap { display: inline-block; }
+
 /* with a mouse, the label that follows the cursor replaces the small caption under each cover; touch screens keep the caption */
 @media (hover: hover) and (pointer: fine) {
   .project-cover[data-label] .details-wrap { display: none; }
