@@ -58,7 +58,7 @@ og_image: https://cdn.myportfolio.com/...
 
 ## Editing on GitHub (no computer setup needed)
 
-The site lives at github.com/stemain2021-afk/Skales.github.io. GitHub runs `build.py` for you after every change
+The site lives at github.com/stephenonline/Skales.github.io. GitHub runs `build.py` for you after every change
 (`.github/workflows/pages.yml`), so you only edit the files in `src/`:
 
 1. On the repo page, open the file (e.g. `src/pages/contact-1.html`), click the pencil, make the change,
