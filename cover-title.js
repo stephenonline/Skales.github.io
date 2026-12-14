@@ -16,6 +16,7 @@
   h1.classList.add("is-swappable");
 
   function show(text) {
+    if (document.documentElement.classList.contains("has-wheel")) return;   // phones: wheel.js drives the heading
     if (swap.textContent === text) return;
     swap.textContent = text;
     swap.style.fontSize = "";

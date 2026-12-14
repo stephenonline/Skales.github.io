@@ -1,0 +1,38 @@
+/* Home page on phones: the cover wheel (wheel.js). Everything here only applies once wheel.js has switched it on
+   (html.has-wheel); computers and tablets keep the normal cover grid. */
+:root { --wheel-line: rgb(255 255 255 / .22); }   /* the thin lines above and below the selected cover */
+
+/* the page itself stops scrolling; the wheel scrolls instead. The normal grid and the empty footer are hidden */
+html.has-wheel, html.has-wheel body { height: 100%; overflow: hidden; background: #000; }
+html.has-wheel main > .project-covers,
+html.has-wheel .site-footer,
+html.has-wheel .back-to-top { display: none; }
+
+/* header and heading sit over the wheel; the heading lets touches through to it */
+html.has-wheel main > .page-title { position: relative; z-index: 1; pointer-events: none; padding-top: 8px; padding-bottom: 12px; }
+/* heading: always two lines tall, so the wheel below never moves; wheel.js shrinks long titles to fit */
+html.has-wheel .page-title-main { height: 2em; display: flex; align-items: flex-end; text-wrap: balance; }
+html.has-wheel .page-title-main > span { line-height: 1; }
+
+.wheel { position: fixed; inset: 0; z-index: 0; }
+.wheel-scroller {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  scroll-snap-type: y mandatory; scrollbar-width: none;
+}
+.wheel-scroller::-webkit-scrollbar { display: none; }
+.wheel-scroller.is-intro { overflow: hidden; scroll-snap-type: none; }
+.wheel-track { list-style: none; margin: 0; padding: 0; will-change: transform; }
+.wheel-track li { scroll-snap-align: start; aspect-ratio: 4 / 3; }     /* full width, no gaps: like the cover grid */
+.wheel-track a { position: relative; display: block; height: 100%; -webkit-tap-highlight-color: transparent; }
+.wheel-track img { display: block; width: 100%; height: 100%; object-fit: cover; background: #141414; }
+/* the selected cover shows its hover image */
+.wheel-track img.hov { position: absolute; inset: 0; opacity: 0; background: none; }
+.wheel-track a[aria-current="true"] img.hov { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .wheel-track img.hov { transition: opacity .25s ease; } }
+
+/* the selection slot: lines on the selected cover's edges and a still pointer on the right */
+.wheel-slot { position: absolute; left: 0; right: 0; border-block: 1px solid var(--wheel-line); pointer-events: none; }
+.wheel-pointer {
+  position: absolute; right: 6px; top: 50%; margin-top: -9px; width: 0; height: 0;
+  border-block: 9px solid transparent; border-right: 14px solid #eee;
+}

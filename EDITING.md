@@ -22,6 +22,7 @@ The build also checks that every image a page uses exists, and stops with a list
 | How every page title looks (size, font, colours, spacing) | `css/components.css` → "page title" section; colours are the 3 lines at the top |
 | The label that follows the mouse over project covers | text: it's the linked page's `title - sub`, automatically. Look: `css/components.css` → `.cursor-label`. Behaviour: `cursor-label.js` |
 | Home page: the heading that turns into the hovered project's title | text: each page's `title:`, automatically. Behaviour: `cover-title.js`; one-line rule: `css/components.css` → `.page-title-swap` |
+| Home page on phones: the cover wheel (intro spin, speed, selected slot, fade behind the heading) | behaviour and timings: `wheel.js` (knobs at the top); look: `css/wheel.css`. Computers and tablets keep the normal grid |
 | Photograph page: random order on every visit | `src/pages/photography-2.html` → the `<script>` under `{{photo-grid}}` (delete it for the fixed order in `src/photos.json`) |
 | Photograph page: space between tiles | `css/photograph.css` → `--ph-gap` (0 = edge to edge) |
 | Site header (logo, menu) on every page | `src/components/site-header.html` |
