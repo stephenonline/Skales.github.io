@@ -76,3 +76,16 @@ main > .page-title { padding-inline: 7%; }
 @media (hover: hover) and (pointer: fine) {
   .project-cover[data-label] .details-wrap { display: none; }
 }
+
+/* ---- "< Home" button, top left of every page (src/components/site-header.html) ---- */
+.back-home {
+  position: absolute; z-index: 4; top: 41px; left: 7%;      /* lines up with the header's own padding */
+  color: var(--title-muted); text-decoration: none;
+  font: 500 16px/1 var(--title-font);
+}
+.back-home:hover, .back-home:focus-visible { color: var(--title-text); }
+/* phones and tablets: the logo sits top left, so the button goes above it and the logo moves down to make room */
+@media (max-width: 932px) {
+  .back-home { top: 18px; left: 5%; }
+  .site-header { padding-top: 56px; }
+}
