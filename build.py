@@ -15,7 +15,7 @@ Template rules:
   A line whose {{setting}} is empty is left out (so pages without a sub-heading get no empty line).
 Stdlib only. Safe to rerun.
 """
-import html, json, os, re, sys
+import hashlib, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
@@ -92,6 +92,19 @@ def cover_labels(page_html, titles):
     return re.sub(r'(<a class="project-cover[^"]*" href="([^"]+)")', add, page_html)
 
 
+def stamp_versions(page_html):
+    """Add ?v=<fingerprint> to the site's own CSS and JS links. A browser keeps those files for a while
+    (GitHub Pages says 10 minutes); the fingerprint changes when a file changes, so it fetches the new one."""
+    def add(m):
+        p = os.path.join(HERE, m.group(2))
+        if not os.path.isfile(p):
+            return m.group(0)
+        with open(p, "rb") as fh:
+            v = hashlib.sha1(fh.read()).hexdigest()[:8]
+        return '%s="%s?v=%s"' % (m.group(1), m.group(2), v)
+    return re.sub(r'(href|src)="((?!https?:)[^"?#]+\.(?:css|js))"', add, page_html)
+
+
 def check_files(name, page_html):
     """Every local file the page points at exists, and images are under 24 MB."""
     refs = set(re.findall(r'(?:src|href|data-src)="([^"#:?]+)"', page_html))
@@ -129,6 +142,7 @@ def main():
         page = page.replace("<!DOCTYPE HTML>\n", "<!DOCTYPE HTML>\n<!-- Built by build.py from src/pages/%s. Edit that file, then run: python3 build.py -->\n" % f, 1)
         page = cover_labels(page, titles)
         errors += check_files(f, page)
+        page = stamp_versions(page)
         with open(os.path.join(HERE, f), "w", encoding="utf-8") as out:
             out.write(page)
     print("built %d pages%s" % (len(pages), ", %d problem(s) listed above" % errors if errors else ", all files found"))
