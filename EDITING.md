@@ -1,5 +1,6 @@
 # Editing the site
 
+//hello stephen here :D!!
 Edit the files in `src/`, then rebuild:
 
 ```
