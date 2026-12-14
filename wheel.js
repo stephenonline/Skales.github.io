@@ -28,7 +28,7 @@
     role.style.top = Math.round(lb.bottom - hb.top + 12) + "px";
   }
   if (role && logo) {
-    role.insertBefore(document.createTextNode((subEl ? subEl.textContent : "") + " "), role.firstChild);   // "Stephen Sales Currently Working as a ..."
+    role.insertBefore(document.createTextNode((subEl ? subEl.textContent : "") + " "), role.firstChild);   // "Stephen Sales is currently working as a ..."
     logo.parentNode.appendChild(role); placeRole();
     if (window.ResizeObserver) new ResizeObserver(placeRole).observe(logo);   // again once the logo image has loaded
     else addEventListener("load", placeRole);

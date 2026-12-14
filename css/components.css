@@ -29,8 +29,8 @@
   color: var(--title-muted);
   font: 400 clamp(16px, 1.6vw, 20px)/1.3 var(--title-font);
 }
-.page-title-role a { color: var(--title-link); font-weight: inherit; text-decoration: underline; text-underline-offset: .15em; }
-/* one line with the sub-heading, same size and weight: "Stephen Sales Currently Working as a ..." */
+.page-title-role a { color: var(--title-link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+/* one line with the sub-heading, same size: "Stephen Sales is currently working as a ..." (the link is bold) */
 .page-title-sub:has(+ .page-title-role), .page-title-sub + .page-title-role { display: inline; }
 .page-title-intro {
   margin: 16px 0 0;

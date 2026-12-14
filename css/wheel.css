@@ -3,7 +3,7 @@
 :root { --wheel-line: rgb(255 255 255 / .22); }   /* the thin lines above and below the selected cover */
 
 /* phones: the job line moves up under the logo (wheel.js), as the heading below now shows the selected project.
-   Same line, size and weight as on computers: "Stephen Sales Currently Working as a ..." */
+   Same line, size and weight as on computers: "Stephen Sales is currently working as a ..." */
 html.has-wheel .site-header .page-title-role {
   position: absolute; z-index: 1; right: 16px;   /* left and top are set by wheel.js, under the logo */
   margin: 0; display: block;
