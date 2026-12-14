@@ -5,6 +5,7 @@
   --title-muted: #a9a9a9;      /* site description colour */
   --title-font: helvetica, "Helvetica Neue", Arial, sans-serif;
   --title-max: 128px;          /* biggest the H1 gets (wide screens) */
+  --title-link: #1E983E;       /* link in the job line (UiRev green) */
 }
 
 /* ---- page title: big H1, sub-heading under it, optional intro line ---- */
@@ -23,6 +24,16 @@
   color: var(--title-muted);
   font: 400 clamp(16px, 1.6vw, 20px)/1.3 var(--title-font);
 }
+.page-title-role {             /* job line under the home heading: "Currently Working as a <link>" (role: settings) */
+  margin: 10px 0 0;
+  color: var(--title-muted);
+  font: 400 clamp(16px, 1.6vw, 20px)/1.3 var(--title-font);
+}
+.page-title-role a { color: var(--title-link); text-decoration: underline; text-underline-offset: .15em; }
+/* on the same line as the sub-heading: "Stephen Sales Currently Working as a ..." */
+.page-title-sub:has(+ .page-title-role) { display: inline-block; margin-right: .3em; font-weight: 500; }
+.page-title-sub + .page-title-role { display: inline; font-weight: 500; }
+.page-title-role a { font-weight: 600; }
 .page-title-intro {
   margin: 16px 0 0;
   max-width: 60ch;

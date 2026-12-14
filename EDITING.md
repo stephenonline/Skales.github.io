@@ -25,6 +25,7 @@ The build also checks that every image a page uses exists, and stops with a list
 | Home page on phones: the cover wheel (intro spin, speed, selected slot, fade behind the heading) | behaviour and timings: `wheel.js` (knobs at the top); look: `css/wheel.css`. Computers and tablets keep the normal grid |
 | Photograph page: random order on every visit | `src/pages/photography-2.html` → the `<script>` under `{{photo-grid}}` (delete it for the fixed order in `src/photos.json`) |
 | Photograph page: space between tiles | `css/photograph.css` → `--ph-gap` (0 = edge to edge) |
+| Home page job line ("Currently Working as a Marketing Co-Ordinator at UiRev") and its LinkedIn link | `src/pages/index.html` → `role:`, `role_link_text:`, `role_link:`; green: `css/components.css` → `--title-link`; on phones it sits under the logo (`css/wheel.css`) |
 | Site header (logo, menu) on every page | `src/components/site-header.html` |
 | Footer and the scripts every page loads | `src/components/site-footer.html` |
 | Things every page's `<head>` has | `src/components/head.html` |

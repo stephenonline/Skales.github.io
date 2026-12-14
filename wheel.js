@@ -21,6 +21,17 @@
   if (!mq.matches || !grid || !head) return;
 
   var h1 = head.querySelector(".page-title-main"), subEl = head.querySelector(".page-title-sub");
+  var role = head.querySelector(".page-title-role"), logo = document.querySelector(".site-header .logo-wrap");
+  function placeRole() {     // job line goes under the logo (pinned, so the header keeps its own layout)
+    var hb = logo.parentNode.getBoundingClientRect(), lb = logo.getBoundingClientRect();
+    role.style.left = Math.round(lb.left - hb.left) + "px";
+    role.style.top = Math.round(lb.bottom - hb.top + 12) + "px";
+  }
+  if (role && logo) {
+    logo.parentNode.appendChild(role); placeRole();
+    if (window.ResizeObserver) new ResizeObserver(placeRole).observe(logo);   // again once the logo image has loaded
+    else addEventListener("load", placeRole);
+  }
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("has-wheel");
   h1.classList.remove("is-swappable");                 // cover-title.js is for mouse hover; the wheel drives the heading here

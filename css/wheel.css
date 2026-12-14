@@ -2,6 +2,14 @@
    (html.has-wheel); computers and tablets keep the normal cover grid. */
 :root { --wheel-line: rgb(255 255 255 / .22); }   /* the thin lines above and below the selected cover */
 
+/* phones: the job line moves up under the logo (wheel.js), as the heading below now shows the selected project */
+html.has-wheel .site-header .page-title-role {
+  position: absolute; z-index: 1; right: 16px;   /* left and top are set by wheel.js, under the logo */
+  margin: 0; color: var(--title-muted);
+  font: 600 17px/1.2 var(--title-font); letter-spacing: -.01em;
+}
+html.has-wheel .site-header .page-title-role a { display: block; }
+
 /* the page itself stops scrolling; the wheel scrolls instead. The normal grid and the empty footer are hidden */
 html.has-wheel, html.has-wheel body { height: 100%; overflow: hidden; background: #000; }
 html.has-wheel main > .project-covers,
